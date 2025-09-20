@@ -1,0 +1,29 @@
+# Arquivos de Cache e Bytecode do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ambientes Virtuais
+venv/
+.venv/
+env/
+.env/
+venv.bak/
+
+# Arquivos gerados pelo PyInstaller
+dist/
+build/
+*.spec
+
+# Arquivos de configuração de Editores/IDEs
+.vscode/
+.idea/
+
+# Arquivos de Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Logs e arquivos temporários
+*.log
+*.tmp
