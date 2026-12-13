@@ -5,7 +5,7 @@ call Abrir.bat build || exit /b 1
 set "PY=.venv\Scripts\python.exe"
 "%PY%" -m pip install pyinstaller==6.22.3 || goto error
 "%PY%" -m unittest -v || goto error
-"%PY%" -m PyInstaller --clean --noconfirm --onefile --windowed --name PC-Cleanup --icon icone.ico --add-data "icone.ico;." main.py || goto error
+"%PY%" -m PyInstaller --clean --noconfirm --onefile --windowed --name PC-Cleanup  main.py || goto error
 echo Gerado em dist\PC-Cleanup.exe
 exit /b 0
 :error

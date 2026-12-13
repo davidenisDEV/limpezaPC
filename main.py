@@ -66,7 +66,10 @@ class App(tk.Tk):
         self.configure(bg=BG)
         icon = Path(__file__).with_name("icone.ico")
         if b.WINDOWS and icon.exists():
-            self.iconbitmap(str(icon))
+            try:
+                self.iconbitmap(str(icon))
+            except tk.TclError:
+                pass  # Legacy icon may be a renamed PNG.
         self.jobs = queue.Queue()
         self.busy = False
         self.events = []
