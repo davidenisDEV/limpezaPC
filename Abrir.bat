@@ -6,9 +6,9 @@ if exist "dist\PC-Cleanup.exe" if not "%~1"=="build" (
  exit /b 0
 )
 if exist ".venv\Scripts\python.exe" goto install
-py -3 -c "import sys,tkinter; assert sys.version_info >= (3,11)" >nul 2>&1
+py -3.12 -c "import sys,tkinter; assert sys.version_info >= (3,11)" >nul 2>&1
 if not errorlevel 1 (
- py -3 -m venv .venv || goto error
+ py -3.12 -m venv .venv || goto error
  goto install
 )
 python -c "import sys,tkinter; assert sys.version_info >= (3,11)" >nul 2>&1 || goto missing

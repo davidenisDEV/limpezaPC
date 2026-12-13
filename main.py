@@ -519,7 +519,11 @@ class App(tk.Tk):
 
 
 if __name__ == "__main__":
-    if "--guardian-mode" in sys.argv:
+    if "--smoke-test" in sys.argv:
+        app = App()
+        app.update()
+        app.destroy()
+    elif "--guardian-mode" in sys.argv:
         if psutil.disk_usage(Path.home().anchor).percent >= 90:
             messagebox.showwarning(
                 "Guardião", "O disco está com pelo menos 90% de uso."

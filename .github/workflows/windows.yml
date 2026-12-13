@@ -19,6 +19,12 @@ jobs:
       - name: Build and test
         shell: cmd
         run: call Gerar-EXE.bat
+      - name: Verify packaged application
+        shell: pwsh
+        run: |
+          $app = Start-Process -FilePath ".\dist\PC-Cleanup.exe" -ArgumentList "--smoke-test" -PassThru
+          if (-not $app.WaitForExit(45000)) { throw "Startup timed out" }
+          if ($app.ExitCode -ne 0) { throw "Startup failed" }
       - uses: actions/upload-artifact@v4
         with:
           name: PC-Cleanup-Windows
